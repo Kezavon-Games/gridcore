@@ -4,15 +4,20 @@
  * game's folder goes to OUT/game_dir.txt. VIEWER: the program that makes the weapons'
  * previews; SETTINGS: the player's settings.txt (the language). With nothing to do it ends
  * at once, without a screen.
+ * GRIDCORE_COVER: a picture for the system's list of games, made from the player's
+ * pictures when there is none under that name.
  * Ends with 0: all is there; 1: something is missing (the page says what); 3: the player
  * left with Menu (the next start goes on). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 #include "gp.h"
+#include "gp_shot.h"
 #include "in_setup.h"
+#include "pr_cover.h"
 #include "pr_lang.h"
 #include "pr_text.h"
 
@@ -123,12 +128,26 @@ static int stop(const char *title, const char *why, const char *what)
     return 1;
 }
 
-int main(int argc, char **argv)
+/* the picture of the system's list of games; one that is there stays (it can be the player's own) */
+static void cover(const char *out)
 {
-    if (argc < 3) {
-        fprintf(stderr, "usage: %s DIR OUT [VIEWER [SETTINGS]]\n", argv[0]);
-        return 2;
-    }
+    static uint16_t px[PR_COVER_W * PR_COVER_H];
+    const char *to = getenv("GRIDCORE_COVER");
+    char path[1100];
+    size_t size = 0;
+    GdPack pack;
+    if (!to || !to[0] || access(to, F_OK) == 0)
+        return;
+    snprintf(path, sizeof path, "%s/islands.pak", out);
+    const uint8_t *data = gp_map_file(path, &size);
+    const int made = data && gd_pack_parse(&pack, data, size) == GD_PACK_OK && pr_cover(&pack, px) == 0 && gp_shot_png(to, px, PR_COVER_W, PR_COVER_H) == 0;
+    gp_unmap_file(data, size);
+    printf("the picture for the list of games: %s\n", made ? "made" : "not made");
+    sync();
+}
+
+static int setup(int argc, char **argv)
+{
     char game[1024] = "", list[600], path[1100], key[32];
     int v, lang = 0;
     FILE *f = argc > 4 ? fopen(argv[4], "r") : NULL;
@@ -177,4 +196,25 @@ int main(int argc, char **argv)
     printf("all: %.1f s, %ld kB of memory\n", (double)(gp_now_us() - g_start) / 1e6, gp_resident_kb());
     gp_close();
     return 0;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc < 3) {
+        fprintf(stderr, "usage: %s DIR OUT [VIEWER [SETTINGS]]\n", argv[0]);
+        return 2;
+    }
+    const int rc = setup(argc, argv);
+    if (rc == 0) { /* in a process of its own: whatever happens to the picture, the game starts */
+        fflush(stdout);
+        const pid_t p = fork();
+        if (p == 0) {
+            cover(argv[2]);
+            fflush(stdout);
+            _exit(0);
+        }
+        if (p > 0)
+            waitpid(p, NULL, 0);
+    }
+    return rc;
 }

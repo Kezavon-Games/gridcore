@@ -5,6 +5,7 @@ set -e
 mkdir -p "$2/pack/game/scripts" "$2/saves"
 cp "$1" "$2/run.sh"
 cd "$2"
+rm -rf Roms .tmp_update # of the last run
 : > pack/campaign.on
 cat > gridcore_viewer_sdl12 <<'P'
 #!/bin/sh
@@ -77,6 +78,7 @@ t '1\n' 'screens,menu, ' "the system set the brightness since"
 cat > gridcore_setup_sdl12 <<'P'
 #!/bin/sh
 echo "setup $*" >> calls.txt
+echo "$GRIDCORE_COVER" > cover.txt
 [ -f "$GRIDCORE_AWAKE" ] && echo awake >> calls.txt
 exit `cat setup_rc.txt`
 P
@@ -91,7 +93,15 @@ t '0\n' 'setup . pack ./gridcore_viewer_sdl12 saves/settings.txt awake screens,m
 : > stay_awake
 t '0\n' 'setup . pack ./gridcore_viewer_sdl12 saves/settings.txt awake screens,menu, ' "another program holds it"
 [ -f stay_awake ] || { echo "another program's flag is gone"; bad=1; }
-rm -f gridcore_setup_sdl12
+[ -z "`cat cover.txt`" ] || { echo "a picture without a Ports folder"; bad=1; }
+# the picture for the Ports list has the name of the entry that was started
+mkdir -p Roms/PORTS
+t '0\n' 'setup . pack ./gridcore_viewer_sdl12 saves/settings.txt awake screens,menu, ' "a Ports folder"
+[ "`cat cover.txt`" = "$PWD/Roms/PORTS/Imgs/Into The Breach.png" ] && [ -d Roms/PORTS/Imgs ] || { echo "the picture's place: `cat cover.txt`"; bad=1; }
+echo 'cd "/mnt/SDCARD/Emu/PORTS"; ./launch.sh "/mnt/SDCARD/Roms/PORTS/Shortcuts/My Game 2.port"' > .tmp_update/cmd_to_run.sh
+t '0\n' 'setup . pack ./gridcore_viewer_sdl12 saves/settings.txt awake screens,menu, ' "another name"
+[ "`cat cover.txt`" = "$PWD/Roms/PORTS/Imgs/My Game 2.png" ] || { echo "the picture's place: `cat cover.txt`"; bad=1; }
+rm -f gridcore_setup_sdl12 .tmp_update/cmd_to_run.sh
 sed -i 's/^read rc/echo "$*" > args.txt; read rc/' gridcore_viewer_sdl12
 echo "./Into the Breach" > pack/game_dir.txt
 t '0\n' 'screens,menu, ' "the game's folder by its name"

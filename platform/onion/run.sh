@@ -83,10 +83,10 @@ fi
 # the picture that the game switcher (Menu) shows for this game: the program
 # writes it when it ends (gp_shot.h). The switcher's number comes from the path in
 # the recent games list; cmd_to_run.sh has the resolved path (RedOnion 4.6.1)
+port=`sed -n 's/.*"\([^"]*\.port\)"[^"]*$/\1/p' "$sd/.tmp_update/cmd_to_run.sh" 2>/dev/null | tail -n 1`
+port="${port##*/}"
+[ -n "$port" ] || port="Into The Breach.port"
 if [ "$mode" = play ] && [ -d "$sd/Saves/CurrentProfile/romScreens" ]; then
-    port=`sed -n 's/.*"\([^"]*\.port\)"[^"]*$/\1/p' "$sd/.tmp_update/cmd_to_run.sh" 2>/dev/null | tail -n 1`
-    port="${port##*/}"
-    [ -n "$port" ] || port="Into The Breach.port"
     rom=`cat "$sd/Roms/recentlist.json" "$sd/Roms/recentlist-hidden.json" 2>/dev/null | grep -F "/$port\"" |
         sed -n 's/.*"rompath":"\([^"]*\)".*/\1/p' | head -n 1`
     [ -n "$rom" ] || rom="/mnt/SDCARD/Emu/PORTS/../../Roms/PORTS/Shortcuts/$port"
@@ -99,6 +99,12 @@ fi
 # of the game in this folder; a language chosen later: its previews. Nothing to do: it
 # ends at once. 1: a file is missing (its page said which); 3: left with Menu
 setup=${GRIDCORE_SETUP:-./gridcore_setup_sdl12}
+# the picture beside the name in the Ports list (Emu/PORTS/config.json: imgpath): the
+# setup program makes it from the player's files if there is none
+if [ -z "$GRIDCORE_COVER" ] && [ -d "$sd/Roms/PORTS" ]; then
+    mkdir -p "$sd/Roms/PORTS/Imgs"
+    export GRIDCORE_COVER="$sd/Roms/PORTS/Imgs/${port%.port}.png"
+fi
 if [ "$mode" = play ] && [ -x "$setup" ]; then
     mkdir -p pack
     # OnionOS switches off after some minutes without a button (keymon; tester 2026-12-30: off

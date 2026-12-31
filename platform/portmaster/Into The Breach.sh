@@ -32,6 +32,8 @@ export GRIDCORE_SETUP=./gridcore_setup
 export GRIDCORE_FULLSCREEN=1
 export GRIDCORE_SD=/nonexistent # no OnionOS parts
 export GRIDCORE_MOTOR=auto
+mkdir -p "$here/images"
+export GRIDCORE_COVER="$here/images/$(basename "$0" .sh).png" # made by the first start (gamelist.xml names it)
 sys="${GRIDCORE_SYS:-/sys/class}"
 export GRIDCORE_BACKLIGHT=/nonexistent
 for f in "$sys"/backlight/*/brightness; do [ -f "$f" ] && export GRIDCORE_BACKLIGHT="$f" && break; done
