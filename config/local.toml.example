@@ -1,0 +1,9 @@
+# Copy this file to config/local.toml and edit it.
+# config/local.toml is ignored by Git. Never commit it.
+
+# Path to your own Into the Breach install (Steam or GOG), as seen from WSL.
+# Example: "/mnt/c/Program Files (x86)/Steam/steamapps/common/Into the Breach"
+game_path = ""
+
+# Output folder for extracted and converted data. Keep it outside the repository.
+work_path = ""

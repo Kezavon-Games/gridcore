@@ -1,0 +1,160 @@
+# The values of the constants that the engine gives the game's scripts (the same names and
+# numbers as the game's engine: recorder, event 'constants'). engineapi.py reads them.
+number ADVANCED_SQUAD_1 11
+number ADVANCED_SQUAD_2 12
+number ADVANCED_SQUAD_3 13
+number ADVANCED_SQUAD_4 14
+number ADVANCED_SQUAD_5 15
+number ADVANCED_SQUAD_6 16
+number ADVANCED_SQUAD_7 17
+number ALIGN_CENTER 1
+number ALIGN_CENTER_ALL 3
+number ALIGN_LEFT 2
+number ANIM_DELAY 2
+number ANIM_NO_DELAY 1
+number ANIM_REVERSE 4
+number BLOCKED_PERM 2
+number BLOCKED_TEMP 1
+number DAMAGE_DEATH 1000
+number DAMAGE_ZERO 500
+number DIFF_EASY 0
+number DIFF_HARD 2
+number DIFF_MOD_EASY 1
+number DIFF_MOD_HARD 2
+number DIFF_MOD_NONE 0
+number DIFF_NORMAL 1
+number DIFF_UNFAIR 3
+number DIR_ANY 4
+number DIR_DOWN 2
+number DIR_END 3
+number DIR_FLIP 6
+number DIR_LEFT 3
+number DIR_NONE 4
+number DIR_RIGHT 1
+number DIR_START 0
+number DIR_UP 0
+number EFFECT_CREATE 1
+boolean EFFECT_DEADLY 1
+number EFFECT_REMOVE 2
+number ENV_EFFECT -10
+number EVENT_ACID_DESTROYED 18
+number EVENT_ENEMY_KILLED 2
+number EVENT_MOUNTAIN_DESTROYED 3
+number EVENT_REPAIR_PICKUP 72
+number EVENT_REPAIR_UNDO 73
+number EVENT_SPAWNBLOCKED 16
+number FACTION_BOTS 1
+number FACTION_DEFAULT 0
+number FONT_MODE_LARGE 1
+number FONT_MODE_PHONE 2
+number FULL_DELAY -1
+number IMPACT_BLOB 5
+number IMPACT_FLESH 3
+number IMPACT_INSECT 4
+number IMPACT_METAL 1
+number IMPACT_NULL 0
+number IMPACT_ROCK 2
+number INT_MAX 2147483647
+number LAYER_BACK 2
+number LAYER_FLOOR 3
+number LAYER_FRONT 1
+number LAYER_LESS_BACK 4
+number LAYER_SKY 0
+number LEADER_ARMOR 5
+number LEADER_BOOSTED 11
+number LEADER_BOSS 7
+number LEADER_EXPLODE 6
+number LEADER_FIRE 10
+number LEADER_HEALTH 1
+number LEADER_NECRO 12
+number LEADER_NONE 0
+number LEADER_REGEN 4
+number LEADER_SPIDER 9
+number LEADER_TENTACLE 8
+number LEADER_VINES 2
+number NAME_FIRST 2
+number NAME_NORMAL 0
+number NAME_REVERSE 4
+number NAME_SECOND 3
+number NO_DELAY 0
+number NULL 0
+number OBJ_COMPLETE 2
+number OBJ_FAILED 1
+number OBJ_STANDARD 0
+number PATH_FLYER 1
+number PATH_GROUND 0
+number PATH_PHASING 9
+number PATH_PROJECTILE 3
+number PATH_ROADRUNNER 4
+number PAWN_ID_CEO 2000
+number PAWN_ID_MECH 1000
+number QUEST_BUILDINGS 2
+number QUEST_MECH 1
+number QUEST_OBJECTIVES 0
+number QUEST_POWER 4
+number QUEST_REPUTATION 3
+number RAIN_ACID 1
+number RAIN_NORMAL 0
+number RAIN_SNOW 2
+number REWARD_POWER 1
+number REWARD_REP 0
+number REWARD_TECH 2
+number SEX_AI 4
+number SEX_FEMALE 1
+number SEX_MALE 0
+number SEX_VEK 3
+number SQUAD_ARCHIVE_A 0
+number SQUAD_ARCHIVE_B 4
+number SQUAD_DETRITUS_A 3
+number SQUAD_DETRITUS_B 7
+number SQUAD_PINNACLE_A 2
+number SQUAD_PINNACLE_B 6
+number SQUAD_RUST_A 1
+number SQUAD_RUST_B 5
+number SQUAD_SECRET 10
+number TEAM_ANY 2
+number TEAM_ENEMY 6
+number TEAM_ENEMY_MAJOR -1
+number TEAM_MECH 4
+number TEAM_NONE 2
+number TEAM_PLAYER 1
+number TERRAIN_ACID 12
+number TERRAIN_BUILDING 1
+number TERRAIN_FOREST 6
+number TERRAIN_HOLE 9
+number TERRAIN_ICE 5
+number TERRAIN_LAVA 14
+number TERRAIN_MOUNTAIN 4
+number TERRAIN_ROAD 0
+number TERRAIN_SAND 7
+number TERRAIN_WATER 3
+number TIER_ALPHA 1
+number TIER_BOSS 2
+number TIER_NORMAL 0
+point VEC_DOWN 0 1
+point VEC_LEFT -1 0
+point VEC_RIGHT 1 0
+point VEC_UP 0 -1
+number ZONE_ALL 2
+number ZONE_CUSTOM 3
+number ZONE_DIR 1
+number ZONE_NONE 0
+# Functions of the engine that the scripts call and that we do not have: a call does nothing
+# (gs_load_api). With them this file is the pack/engine_api.txt of the first start.
+function Choice
+function ChoiceEvent
+function ConsolePrint
+function Effect
+function GetLanguageText
+function GetLocalizedText
+function GetMechColorsInTexture
+function GetNativeText
+function IsLanguageText
+function IsLocalizedText
+function IsPhoneUI
+function IsTouch
+function Requirement
+function StyleInfo
+function VoiceEvent
+function VoicePopup
+function testGetRepair

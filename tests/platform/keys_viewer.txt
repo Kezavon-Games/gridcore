@@ -1,0 +1,15 @@
+# headless keys for platform.viewer_headless: R1 three times, Y on, right, Y off, Menu
+100 t down
+150 t up
+200 t down
+250 t up
+300 t down
+350 t up
+400 lalt down
+450 lalt up
+600 right down
+650 right up
+900 lalt down
+950 lalt up
+1500 escape down
+1600 escape up

@@ -1,0 +1,5 @@
+test0 = {["version"] = 7, ["dimensions"] = Point( 3, 2 ), ["name"] = "test0",
+["map"] = {{["loc"] = Point( 0, 0 ), ["terrain"] = 4, },
+},
+["zones"] = {["pylons"] = {Point( 1, 0 ), Point( 0, 1 ), }, ["empty"] = {}, },
+}

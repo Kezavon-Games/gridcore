@@ -1,0 +1,11 @@
+fresh1 = {["version"] = 7, ["dimensions"] = Point( 8, 8 ), ["name"] = "fresh1", ["tags"] = {"freshtag", "grass", },
+["map"] = {{["loc"] = Point( 0, 0 ), ["terrain"] = 4, },
+{["loc"] = Point( 1, 1 ), ["terrain"] = 1, ["populated"] = 1, ["health_max"] = 4, },
+{["loc"] = Point( 1, 2 ), ["terrain"] = 1, ["populated"] = 1, ["health_max"] = 4, },
+{["loc"] = Point( 2, 1 ), ["terrain"] = 1, ["populated"] = 1, ["health_max"] = 4, },
+{["loc"] = Point( 2, 2 ), ["terrain"] = 1, ["populated"] = 1, ["health_max"] = 4, },
+{["loc"] = Point( 4, 4 ), ["terrain"] = 3, ["poison"] = 1, },
+{["loc"] = Point( 5, 5 ), ["terrain"] = 0, ["custom"] = "test_tile.png", },
+},
+["zones"] = {["post"] = {Point( 6, 6 ), }, },
+}

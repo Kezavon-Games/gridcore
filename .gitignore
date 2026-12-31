@@ -1,0 +1,56 @@
+# --- Game data: never commit ---
+# Original, extracted and converted files stay outside Git.
+/pack/
+/extracted/
+/game/
+*.pak
+*.glf
+*.gct
+*.dat
+*.ogg
+*.wav
+*.bank
+*.png
+!docs/**/*.png
+/fixtures-raw/
+*.csv
+*.map
+# synthetic test maps (our own content, tests/script/test_script.c)
+!tests/script/game/maps/*.map
+*.tri
+*.lua.orig
+inventory.txt
+banks.txt
+resdat.txt
+
+# --- Logs, frame dumps and screenshots: never commit ---
+# Recorder logs hold game state. Phase 1 fixtures (state only) get an explicit
+# exception for their folder when they are added.
+*.jsonl
+*.ppm
+*.log
+*.jpg
+*.jpeg
+*.bmp
+/logs/
+
+# Local configuration (holds the game path)
+/config/local.toml
+
+# Build output
+/build/
+/out/
+compile_commands.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+luac.out

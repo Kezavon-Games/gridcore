@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<gameList>
+	<game>
+		<path>./Into The Breach.sh</path>
+		<name>Into The Breach</name>
+		<desc>Control powerful mechs from the future to defeat an alien threat. Each attempt to save the world presents a new randomly generated challenge in this turn-based strategy game.</desc>
+		<developer>Subset Games</developer>
+		<publisher>Subset Games</publisher>
+		<releasedate>20180227T000000</releasedate>
+		<genre>Strategy</genre>
+		<image>./images/Into The Breach.png</image>
+	</game>
+	<folder>
+		<path>./gridcore</path>
+		<name>gridcore</name>
+		<hidden>true</hidden>
+	</folder>
+</gameList>

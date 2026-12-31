@@ -1,0 +1,46 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "desktop-debug",
+      "binaryDir": "${sourceDir}/build/desktop-debug",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "desktop-asan",
+      "binaryDir": "${sourceDir}/build/desktop-asan",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "GRIDCORE_SANITIZE": "ON" }
+    },
+    {
+      "name": "desktop-uchar",
+      "description": "Sanitizers with char unsigned, as on the Miyoo (ARM Linux): finds code that needs a signed char",
+      "binaryDir": "${sourceDir}/build/desktop-uchar",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "GRIDCORE_SANITIZE": "ON", "CMAKE_C_FLAGS": "-funsigned-char" }
+    },
+    {
+      "name": "miyoo-release",
+      "binaryDir": "${sourceDir}/build/miyoo-release",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/miyoo.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "aarch64-release",
+      "description": "64-bit ARM handhelds, SDL2 (platform/portmaster)",
+      "binaryDir": "${sourceDir}/build/aarch64-release",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/aarch64.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "desktop-debug", "configurePreset": "desktop-debug" },
+    { "name": "desktop-asan", "configurePreset": "desktop-asan" },
+    { "name": "desktop-uchar", "configurePreset": "desktop-uchar" },
+    { "name": "miyoo-release", "configurePreset": "miyoo-release" },
+    { "name": "aarch64-release", "configurePreset": "aarch64-release" }
+  ],
+  "testPresets": [
+    { "name": "desktop-debug", "configurePreset": "desktop-debug", "output": { "outputOnFailure": true } },
+    { "name": "desktop-asan", "configurePreset": "desktop-asan", "output": { "outputOnFailure": true } },
+    { "name": "desktop-uchar", "configurePreset": "desktop-uchar", "output": { "outputOnFailure": true } }
+  ]
+}

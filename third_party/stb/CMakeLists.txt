@@ -1,0 +1,11 @@
+# stb_vorbis: unchanged third-party code.
+add_library(gridcore_vorbis STATIC stb_vorbis.c)
+target_compile_definitions(gridcore_vorbis PUBLIC STB_VORBIS_NO_PUSHDATA_API)
+target_include_directories(gridcore_vorbis INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(gridcore_vorbis PRIVATE -w -ffast-math) # NEON on the Miyoo (32-bit ARM)
+endif()
+# stb_vorbis uses exp, pow, ... (the desktop-debug link failed without libm)
+if(UNIX)
+  target_link_libraries(gridcore_vorbis PUBLIC m)
+endif()

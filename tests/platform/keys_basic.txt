@@ -1,0 +1,7 @@
+# headless keys for platform.board_headless: MS KEYNAME down|up
+100 right down
+150 right up
+500 down down
+1100 down up
+1500 escape down
+1600 escape up

@@ -1,0 +1,4 @@
+fresh2 = {["version"] = 7, ["dimensions"] = Point( 8, 8 ), ["name"] = "fresh2", ["tags"] = {"other", },
+["map"] = {},
+["zones"] = {["deployment"] = {Point( 0, 7 ), Point( 1, 7 ), Point( 2, 7 ), }, },
+}

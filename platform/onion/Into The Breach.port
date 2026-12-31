@@ -1,0 +1,20 @@
+#!/bin/sh
+# Standalone Ports Script Template
+# (format copied from OnionUI/Ports-Collection via spikes/device/onion)
+
+# main configuration :
+GameName="Into The Breach"
+GameDir="gridcore"
+GameExecutable="run.sh"
+# a base name: launch_standalone.sh checks it with find -maxdepth 2 -iname
+GameDataFile="run.sh"
+
+# additional configuration
+KillAudioserver=0
+PerformanceMode=0
+
+# specific to this port :
+Arguments="play"
+
+# running command line :
+/mnt/SDCARD/Emu/PORTS/launch_standalone.sh "$GameName" "$GameDir" "$GameExecutable" "$Arguments" "$GameDataFile" "$KillAudioserver" "$PerformanceMode"
